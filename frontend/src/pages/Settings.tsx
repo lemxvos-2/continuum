@@ -15,6 +15,7 @@ import {
   ChatBubbleLeftEllipsisIcon,
   ChevronRightIcon,
   CodeBracketIcon,
+  CommandLineIcon,
   CurrencyDollarIcon,
   DocumentTextIcon,
   InformationCircleIcon,
@@ -294,6 +295,7 @@ export default function SettingsPage() {
         {/* 2. Preferências */}
         <Section title={title("preferences")}>
           <ActionRow icon={PencilSquareIcon} label={t("nav_editorSettings")} href="/editor" />
+          <ActionRow icon={CommandLineIcon} label={t("tips_title")} description={t("tips_desc")} href="/shortcuts" />
           <LanguageSelector />
           <AppThemeSelector />
           <EmailPreferenceSelector />
