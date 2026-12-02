@@ -4,41 +4,16 @@ Every notable change to Continuum, from the first release to the latest version.
 
 ---
 
-v1.4.2 — Nov 23, 2026
+v1.4.1 — Nov 23, 2026
 
-- Notes: Added a daily review drawer that resurfaces one old note per day using spaced repetition (7 → 30 → 90 → 180 days), with a preview, its connected entities, and quick actions to open, keep relevant, skip or stop suggesting it.
-- Notes: Added open-loops detection that finds unfinished checklists, unanswered questions and thoughts marked TODO/DÚVIDA/IDEIA/DECIDIR older than 7 days, with actions to open, snooze for 14 days or mark as solved.
-- Editor: Added a /lembrar time capsule command (e.g. /lembrar 30d, 3m or a date) that reopens the message on the scheduled day in the daily review.
-- Entities: Added an "Often appears with" section showing entities that co-occur in the same notes, with a click to list the notes where both appear.
-- Editor: Added a side panel resurfacing older notes that share the same entities as the one being written.
-- Settings: Added a switch to turn the daily review on or off.
-
----
-
-v1.4.1 — Nov XX, 2026
-
-- Workspaces: Switching workspaces now refreshes the app automatically (web, PWA and Android app).
-- Search: Notes are now found by mentioned entities (with or without @).
-- Editor: Copying text no longer adds piles of blank lines and keeps @mentions readable.
-- Android: Improved returning to the app after Google sign-in, with a manual "Open Continuum" button fallback.
-- Notes: Fixed opening a note changing its "last modified" date even without any edits.
-- Editor: Pasted Markdown text is now recognized and converted to formatted content automatically.
-- Insights: Added a daily Memories feed resurfacing noteworthy notes at 1, 3, and 6-month milestones and yearly anniversaries, with excerpt and photo preview.
-- Email: Added a daily memories email (max one per day) with an inline photo preview, excerpt, and a button to open the note.
-- Insights: Fixed signal category filters showing incorrect or duplicated results.
-- Notes: Calibrated the "worth revisiting" algorithm with an adaptive time window (7 days for new vaults, 21 days for mature ones), stricter relevance criteria, a 15% cap, and badge expiration.
-- Dates: Fixed dates displaying in American format regardless of the user's language; date fields and calendars now follow the app language.
-- Dates: Fixed dates shifting one day back in negative timezones.
-- Billing: Fixed the Vision price taking too long or failing to display; the localized price now loads in the background and is remembered between visits.
-- Billing: Fixed the price area for current Vision subscribers, showing the plan status instead of a loading spinner.
-- Workspaces: Fixed a generic error when hitting the workspace limit; the Free plan limit message is now shown correctly.
-- Workspaces: Fixed stale data from the previous workspace appearing after switching.
-- Workspaces: Redesigned the workspace picker popup with overlay and scrollable list.
-- Workspaces: Added rename and delete actions to the workspace picker on desktop and mobile.
-- Workspaces: Added bulk actions to add selected notes and entities to a workspace or move them there.
-- Performance: The app now loads only essential data after login instead of hundreds of simultaneous requests.
-- Performance: Eliminated typing and scrolling stutters caused by excessive cache writes.
-- Performance: Heavy screens (3D graph, editor, insights) and the landing page now load only when opened.
+- Notes: Added daily review with spaced repetition, unfinished thoughts and time capsules, plus a Settings toggle.
+- Connections: Added related notes in the editor and shared-note discovery between entities.
+- Insights: Added daily Memories and email reminders; improved relevance and fixed category filters.
+- Workspaces: Improved switching and data isolation, redesigned the picker, and added rename, delete and bulk move actions.
+- Editor & Search: Added Markdown paste support and entity-based search; fixed copied text and unintended note date changes.
+- Dates & Billing: Fixed localized dates, timezone shifts, Vision pricing and workspace limit messages.
+- Android: Improved the return to the app after Google sign-in.
+- Performance: Reduced startup requests, deferred heavy screens and improved typing and scrolling.
 
 ---
 
