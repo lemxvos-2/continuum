@@ -1,1 +1,27 @@
-{"files":[],"references":[{"path":"./frontend/tsconfig.app.json"},{"path":"./frontend/tsconfig.node.json"}]}
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "noImplicitAny": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "lucide-react": [
+        "./src/lib/heroicons.ts"
+      ]
+    },
+    "skipLibCheck": true,
+    "strictNullChecks": false
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.node.json"
+    }
+  ]
+}
