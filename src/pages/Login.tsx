@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EMAIL_AUTH_ENABLED as DEV_MODE } from "@/lib/dev-mode";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -17,9 +17,11 @@ export default function Login() {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  const submittingRef = useRef(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const googleSubmittingRef = useRef(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
   // Production behaviour: redirect straight to Google.
@@ -42,6 +44,8 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
     try {
       await login(email, password);
@@ -53,15 +57,19 @@ export default function Login() {
         variant: "destructive",
       });
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };
 
   const handleGoogleLogin = async () => {
+    if (googleSubmittingRef.current) return;
+    googleSubmittingRef.current = true;
     setGoogleLoading(true);
     try {
       await loginWithGoogle();
     } catch {
+      googleSubmittingRef.current = false;
       setGoogleLoading(false);
       toast({ title: t("au_error_starting_google"), variant: "destructive" });
     }

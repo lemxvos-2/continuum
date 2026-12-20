@@ -1,4 +1,4 @@
-import { useEffect, useRef, useCallback, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useCallback, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppLayout from "@/components/AppLayout";
 import { graphApi, entitiesApi } from "@/lib/api";
@@ -24,7 +24,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { queryClient } from "@/lib/query-client";
 import { qk, STALE } from "@/lib/queries";
-import { BrainGraph3D, type BrainGraphHandle } from "@/components/graph/BrainGraph3D";
+import type { BrainGraphHandle } from "@/components/graph/BrainGraph3D";
+const BrainGraph3D = lazy(() => import("@/components/graph/BrainGraph3D").then(module => ({ default: module.BrainGraph3D })));
 import { normalizeBrainLinks, type BrainNode, type BrainLink } from "@/lib/brain-layout";
 
 interface GraphNode {
@@ -743,8 +744,20 @@ export default function KnowledgeGraph() {
 
   useEffect(() => {
     if (loading || empty || show3D) return;
-    animFrameRef.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animFrameRef.current);
+    let intersecting = true;
+    const update = () => {
+      cancelAnimationFrame(animFrameRef.current);
+      if (intersecting && !document.hidden) animFrameRef.current = requestAnimationFrame(tick);
+    };
+    const observer = new IntersectionObserver(([entry]) => { intersecting = entry.isIntersecting; update(); });
+    if (containerRef.current) observer.observe(containerRef.current);
+    document.addEventListener("visibilitychange", update);
+    update();
+    return () => {
+      cancelAnimationFrame(animFrameRef.current);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", update);
+    };
   }, [loading, empty, tick, show3D]);
 
   useEffect(() => {
@@ -1305,6 +1318,7 @@ export default function KnowledgeGraph() {
             )}
             {!empty && show3D && (
               <div className="absolute inset-0">
+                <Suspense fallback={<div role="status" className="flex h-full items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" aria-label={t("common_loading")} /></div>}>
                 <BrainGraph3D
                   ref={brainGraphRef}
                   nodes={brainNodes}
@@ -1326,6 +1340,7 @@ export default function KnowledgeGraph() {
                     closeInspector();
                   }}
                 />
+                </Suspense>
               </div>
             )}
 

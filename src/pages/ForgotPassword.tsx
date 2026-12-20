@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { authApi } from "@/lib/api";
 import { Loader2 } from "@/lib/heroicons";
@@ -8,6 +8,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ForgotPassword() {
   const { t } = useLanguage();
+  const submittingRef = useRef(false);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -15,6 +16,8 @@ export default function ForgotPassword() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
+    submittingRef.current = true;
     setLoading(true);
     try {
       await authApi.forgotPassword(email);
@@ -26,6 +29,7 @@ export default function ForgotPassword() {
         variant: "destructive",
       });
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   };

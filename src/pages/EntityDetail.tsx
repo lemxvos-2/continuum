@@ -24,7 +24,7 @@ import { TimerWidget } from "@/components/TimerWidget";
 import { TimeHeatmap } from "@/components/TimeHeatmap";
 import { ProjectDayTimeEntries } from "@/components/ProjectDayTimeEntries";
 import type { HeatmapData } from "@/types";
-import { useTimeTracking } from "@/hooks/useTimeTracking";
+import { formatSeconds } from "@/lib/format-duration";
 import { usePlanGate } from "@/hooks/usePlanGate";
 import { queryClient } from "@/lib/query-client";
 import { qk, STALE } from "@/lib/queries";
@@ -81,7 +81,6 @@ export default function EntityDetail() {
   const editingDescription = editingDescriptionId === id;
 
   // Time tracking
-  const { formatSeconds } = useTimeTracking();
 
   useEffect(() => {
     if (isRestoring) return;

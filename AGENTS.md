@@ -6,3 +6,5 @@
 - Visual revisions must not change journal persistence, search rules, account access or workspace behavior.
 - Group content with borderless semantic surfaces and inset hairline separators; reserve outlines for functional controls and visible focus, not decorative card frames.
 - Keep CLASSIC as Black's persisted API value, CHARCOAL as the default, and theme-black as its visual override; existing server preferences must stay compatible.
+- Keep a provider-independent error boundary around the app and a language-aware route boundary inside its providers so rendering failures remain recoverable.
+- Load the shared 3D graph lazily at each entry point and suspend hidden visual surfaces so 2D navigation avoids eager Three.js work.
