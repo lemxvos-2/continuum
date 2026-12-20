@@ -72,7 +72,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
       {/* Hosts workspace dialogs opened from the mobile More menu. */}
       <div className="hidden"><WorkspaceSwitcher listenForCreate /></div>
 
-      <main className="min-w-0 flex-1 overflow-visible bg-background lg:ml-[3.25rem] lg:overflow-auto">
+      <main className={cn("min-w-0 flex-1 overflow-visible bg-background lg:ml-[3.25rem] lg:overflow-auto", !isGraphPage && !isNoteEditor && "continuum-page-enter")}>
         {children}
         {/* Spacer so content isn't hidden behind the floating mobile bottom nav */}
         {!isNoteEditor && !isGraphPage && <div className="h-[calc(5.5rem+var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))] lg:hidden" />}
