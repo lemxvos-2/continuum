@@ -274,7 +274,7 @@ export function TimeTrackingList({
                           {' · '}
                           {isProject ? (
                             <>
-                              <span className="font-mono">{summary?.formattedTotal || '00:00:00'}</span>
+                              <span className="font-mono tabular-nums">{summary?.formattedTotal || '00:00:00'}</span>
                               {' · '}
                               <span>
                                 {summary?.entriesCount ?? 0} {t('tm_sessions').toLowerCase()}
@@ -288,7 +288,7 @@ export function TimeTrackingList({
                       trailing={
                         isProject ? (
                           <div className="hidden sm:flex items-center gap-2">
-                            <span className="font-mono text-xs rounded-lg bg-accent px-2.5 py-1 text-foreground">
+                            <span className="font-mono tabular-nums text-xs rounded-lg bg-accent px-2.5 py-1 text-foreground">
                               {summary?.formattedTotal || '00:00:00'}
                             </span>
                           </div>

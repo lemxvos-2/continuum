@@ -9,3 +9,9 @@
 - [x] Grafo 3D sob demanda e pausa dos grafos invisíveis.
 - [x] Editor com menos atualizações e duração sem assinatura do cronômetro.
 - [x] Travar envios repetidos; testar alterações e salvar.
+
+# Animações leves — continuação
+- [x] Alinhar abertura e fechamento de modais, painéis e menus.
+- [x] Cascata CSS nos seis primeiros itens; respeitar movimento reduzido nas gavetas.
+- [x] Estabilizar números nas listas de tempo.
+- [x] Conferir compilação, 109 testes e animações no navegador; salvar alterações.
