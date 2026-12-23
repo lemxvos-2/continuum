@@ -29,7 +29,7 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName;
 
 const sheetVariants = cva(
-  "fixed z-50 gap-4 bg-black/80 backdrop-blur-xl border-white/10 p-6 shadow-2xl continuum-layer-motion continuum-sheet-motion data-[state=open]:animate-in data-[state=closed]:animate-out",
+  "continuum-popup-black fixed z-50 gap-4 bg-[hsl(var(--popup-background))] text-[hsl(var(--popup-foreground))] backdrop-blur-xl border-border/10 p-6 shadow-2xl continuum-layer-motion continuum-sheet-motion data-[state=open]:animate-in data-[state=closed]:animate-out",
   {
     variants: {
       side: {

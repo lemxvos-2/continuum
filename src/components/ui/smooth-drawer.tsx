@@ -124,7 +124,7 @@ export default function SmoothDrawer({
       <DrawerContent
         overlayClassName={overlayClassName}
         className={cn(
-          "mx-auto max-h-[88dvh] w-full max-w-lg rounded-t-3xl border-border/10 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl sm:bottom-4 sm:rounded-3xl",
+          "mx-auto max-h-[88dvh] w-full max-w-lg rounded-t-3xl border-border/10 pb-[env(safe-area-inset-bottom)] shadow-2xl backdrop-blur-xl sm:bottom-4 sm:rounded-3xl",
           className,
           expandable && "h-[92dvh] max-h-[92dvh] sm:bottom-0 sm:rounded-b-none",
         )}
