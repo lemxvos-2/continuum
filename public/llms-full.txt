@@ -100,8 +100,6 @@ Read the official Privacy Policy and Terms for data handling, export, deletion a
 - Support: https://continuum.onl/support
 - Privacy Policy: https://continuum.onl/privacy
 - Terms of Service: https://continuum.onl/terms
-- Start an account: https://continuum.onl/register
-- Sign in: https://continuum.onl/login
 - Source code: https://github.com/continuum-onl/continuum
 - Contact: contact@continuum.onl
 - Feedback: feedback@continuum.onl
