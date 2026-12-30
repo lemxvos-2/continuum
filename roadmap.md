@@ -15,3 +15,9 @@
 - [x] Cascata CSS nos seis primeiros itens; respeitar movimento reduzido nas gavetas.
 - [x] Estabilizar números nas listas de tempo.
 - [x] Conferir compilação, 109 testes e animações no navegador; salvar alterações.
+
+# Descoberta pública do Continuum
+- [x] Publicar referência factual para assistentes e guia HTML sem JavaScript.
+- [x] Expandir sitemap apenas com páginas públicas e alinhar metadados.
+- [x] Conferir arquivos servidos, guia no navegador e compilação; 109 testes passaram.
+- [ ] Confirmar o limite gratuito de entidades em produção (20 na página, 25 na configuração); depende do responsável pelo plano.
